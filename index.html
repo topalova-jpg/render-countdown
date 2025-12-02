@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зворотний Відлік до Суботи</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            background-color: #f0f8ff;
+        }
+        h1 { color: #1e3a8a; }
+        #countdown-result {
+            font-size: 4em;
+            color: #ef4444; 
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>До наступної суботи залишилося:</h1>
+    <div id="countdown-result">...обчислення...</div>
+
+    <script>
+        function updateCountdown() {
+            const now = new Date();
+            const currentDayIndex = now.getDay(); // 0=Нд, 1=Пн, ..., 6=Сб
+            const SATURDAY_INDEX = 6; 
+            
+            // Розрахунок днів до наступної суботи
+            let daysUntilSaturday = (SATURDAY_INDEX - currentDayIndex + 7) % 7;
+            
+            // Якщо сьогодні субота (daysUntilSaturday === 0), рахуємо до наступної суботи (7 днів)
+            if (daysUntilSaturday === 0) {
+                daysUntilSaturday = 7;
+            }
+
+            let message;
+            if (daysUntilSaturday === 1) {
+                message = "1 ДЕНЬ";
+            } else {
+                message = daysUntilSaturday + " ДНІВ";
+            }
+            
+            document.getElementById('countdown-result').textContent = message;
+        }
+
+        updateCountdown();
+    </script>
+</body>
+</html>
